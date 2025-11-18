@@ -175,10 +175,14 @@ if (downloadBtn) {
         // Mostrar mensaje de descarga
         showNotification('Preparando descarga...', 'info');
         
-        // Simular descarga (aquí deberías poner la URL real de tu APK)
+        // Iniciar descarga del APK
         setTimeout(() => {
-            // Aquí irá la lógica de descarga real
-            // window.location.href = 'ruta/a/tu/archivo.apk';
+            const link = document.createElement('a');
+            link.href = 'downloads/app-release.apk';
+            link.download = 'DinnerLock.apk';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
             
             showNotification('¡Descarga iniciada! Revisa tu carpeta de descargas.', 'success');
         }, 1000);
